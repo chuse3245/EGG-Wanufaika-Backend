@@ -7,7 +7,13 @@ const app = express();
 const port = 4000;
 
 // Middleware
-app.use(cors());
+// Allow frontend URL to access backend
+app.use(cors({
+  origin: 'https://eggbeneficiaries.netlify.app',
+  methods: ['GET','POST','PUT','DELETE'],
+  credentials: true
+}));
+
 app.use(bodyParser.json());
 
 // MySQL Connection
@@ -44,6 +50,8 @@ app.get("/api/beneficiaries/:id", (req, res) => {
     res.json(results[0]);
   });
 });
+
+app.get('/health', (req, res) => res.send('OK'));
 
 // Save form data
 app.post('/api/beneficiaries', (req, res) => {
